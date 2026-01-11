@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+//React-forwardRef
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+import {fowardRef,useRef} from "react"
+
+
+// //子组件
+// function Son(){
+//   return <input type="text"/>
+// }
+
+const Son = forwardRef((props,ref)=>{
+ return <input type ="text" ref={ref}/>
+})
+
+
+//父组件
+function App(){
+const sonRef =useRef(null)
+  return(
+    <>
+    <Son/>
+    <button onClick={showRef}>focus</button>
+    console.log(sonRef)
+    sonRef.current.focus()
+    </>
+  )
 }
 
-export default App;
+export default App
